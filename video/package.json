@@ -1,0 +1,27 @@
+{
+  "name": "korkem-talday-promo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "30-second animated Instagram Reels ad for «Көркем шығарманы талдау»",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "audio": "python3 scripts/make_audio.py",
+    "render": "remotion render src/index.ts BookPromo out/korkem-talday-promo.mp4 --codec=h264 --crf=18",
+    "still": "remotion still src/index.ts BookPromo out/still.png",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource-variable/montserrat": "^5.3.1",
+    "@fontsource-variable/unbounded": "^5.3.1",
+    "@remotion/cli": "^4.0.549",
+    "@remotion/fonts": "^4.0.549",
+    "@remotion/google-fonts": "^4.0.549",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.549"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "typescript": "^7.0.2"
+  }
+}
