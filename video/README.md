@@ -1,7 +1,7 @@
 # «Көркем шығарманы талдау» — 30-second animated ad (Instagram Reels)
 
 A Remotion + React + TypeScript project for a 30-second animated ad for the book
-«Көркем шығарманы талдау. Мұғалімге арналған әдістемелік құрал» (author-compiler: Бекжанова Сара).
+«Көркем шығарманы талдау. Мұғалімге арналған әдістемелік құрал» (Құрастырған: Бекжанова Сара).
 
 **Rendered video:** `out/korkem-talday-promo.mp4`. It is 1080 × 1920 (9:16), 30 fps, 900 frames (30 s), H.264 + AAC 48 kHz stereo.
 

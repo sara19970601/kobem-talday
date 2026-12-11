@@ -132,7 +132,7 @@ export const Scene6: React.FC = () => {
 					transform: `translateY(${(1 - author) * 30}px)`,
 				}}
 			>
-				Автор-құрастырушы: <b style={{color: C.navy, fontWeight: 800}}>Бекжанова Сара</b>
+				Құрастырған: <b style={{color: C.navy, fontWeight: 800}}>Бекжанова Сара</b>
 			</div>
 
 			{/* tagline */}
