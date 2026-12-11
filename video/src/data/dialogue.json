@@ -10,7 +10,16 @@
       "text": "Шығарманы оқып шықтың ба? Ендеше, түсіндің бе?",
       "start": 60,
       "maxFrames": 86,
-      "tts": { "voice": "kk+f4", "pitch": 82, "range": 90 }
+      "tts": {
+        "voice": "kk+f4",
+        "pitch": 82,
+        "range": 90
+      },
+      "azure": {
+        "voice": "kk-KZ-AigulNeural",
+        "pitch": 12,
+        "rate": 8
+      }
     },
     {
       "id": "s2_book",
@@ -20,7 +29,16 @@
       "text": "Кейіпкер неге бұлай әрекет етті? Оның ішкі қайшылығы неде?",
       "start": 170,
       "maxFrames": 124,
-      "tts": { "voice": "kk+m3", "pitch": 40, "range": 60 }
+      "tts": {
+        "voice": "kk+m3",
+        "pitch": 40,
+        "range": 60
+      },
+      "azure": {
+        "voice": "kk-KZ-DauletNeural",
+        "pitch": -4,
+        "rate": 0
+      }
     },
     {
       "id": "s3_narrator",
@@ -30,7 +48,16 @@
       "text": "Көркем шығарманы түсіну үшін оқиғадан тереңірек үңілу керек.",
       "start": 322,
       "maxFrames": 150,
-      "tts": { "voice": "kk+f2", "pitch": 50, "range": 55 }
+      "tts": {
+        "voice": "kk+f2",
+        "pitch": 50,
+        "range": 55
+      },
+      "azure": {
+        "voice": "kk-KZ-AigulNeural",
+        "pitch": -2,
+        "rate": 0
+      }
     },
     {
       "id": "s5_pencil",
@@ -40,7 +67,16 @@
       "text": "Енді сен де шығарманы зерттеушіше талдай аласың!",
       "start": 700,
       "maxFrames": 104,
-      "tts": { "voice": "kk+f4", "pitch": 82, "range": 90 }
+      "tts": {
+        "voice": "kk+f4",
+        "pitch": 82,
+        "range": 90
+      },
+      "azure": {
+        "voice": "kk-KZ-AigulNeural",
+        "pitch": 12,
+        "rate": 8
+      }
     }
   ]
 }

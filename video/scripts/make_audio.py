@@ -5,9 +5,12 @@
     python3 scripts/make_audio.py --analyze-only  # keep the voice WAVs that are there (e.g. your
                                                   # own recordings), only rebuild lipsync.json
     python3 scripts/make_audio.py --no-voices     # music + sfx only
+    AZURE_SPEECH_REGION=westeurope AZURE_SPEECH_KEY=... python3 scripts/make_audio.py --azure
+                                                  # natural Kazakh neural voices (Azure, kk-KZ)
 
-Voices: the offline `espeak-ng` Kazakh voice ("kk"). It is a robotic *guide* voice for timing and
-lip-sync, not a final voice-over. Replace the files in public/audio/voice/ with real recordings
+Voices: with --azure, Microsoft Azure neural Kazakh voices (kk-KZ-AigulNeural, kk-KZ-DauletNeural),
+settings per line in dialogue.json ("azure"). Without it, the offline `espeak-ng` Kazakh voice ("kk"),
+a robotic *guide* voice for timing and lip-sync, not a final voice-over. Replace the files in public/audio/voice/ with real recordings
 (same file names) and re-run with --analyze-only. See README.md, section "Audio".
 
 Music and sound effects are synthesised here from scratch (sine/noise synthesis), so they are
@@ -19,7 +22,9 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import urllib.request
 import wave
+from xml.sax.saxutils import escape
 
 import numpy as np
 
@@ -88,6 +93,42 @@ def tts_line(line, tmp):
           'aecho=0.85:0.6:35|60:0.10|0.06,loudnorm=I=-16:TP=-1.5:LRA=7,apad=pad_dur=0.05')
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', raw, '-af', af, '-ar', str(SR), '-ac', '2', out], check=True)
     print(f"  voice {line['id']}: espeak speed {speed}, {duration(out):.2f}s (slot {line['maxFrames'] / FPS:.2f}s)")
+
+
+def azure_line(line, tmp):
+    """Azure neural TTS (REST). The key comes from AZURE_SPEECH_KEY, or is injected by a proxy."""
+    region = os.environ.get('AZURE_SPEECH_REGION')
+    if not region:
+        sys.exit('Set AZURE_SPEECH_REGION (e.g. westeurope) for --azure')
+    key = os.environ.get('AZURE_SPEECH_KEY', 'injected-by-proxy')
+    a = line['azure']
+    budget = line['maxFrames'] / FPS - 0.25
+    raw = os.path.join(tmp, line['id'] + '_az.wav')
+    rate = a.get('rate', 0)
+    for attempt in range(6):
+        ssml = (f"<speak version='1.0' xml:lang='kk-KZ'><voice name='{a['voice']}'>"
+                f"<prosody rate='{rate:+d}%' pitch='{a.get('pitch', 0):+d}%'>{escape(line['text'])}</prosody>"
+                f"</voice></speak>")
+        req = urllib.request.Request(
+            f'https://{region}.tts.speech.microsoft.com/cognitiveservices/v1', data=ssml.encode('utf-8'),
+            headers={'Ocp-Apim-Subscription-Key': key, 'Content-Type': 'application/ssml+xml',
+                     'X-Microsoft-OutputFormat': 'riff-48khz-16bit-mono-pcm', 'User-Agent': 'promo-audio-builder'})
+        with urllib.request.urlopen(req, timeout=60) as r, open(raw, 'wb') as f:
+            f.write(r.read())
+        x = read_wav_mono(raw)
+        idx = np.where(np.abs(x) > 0.01)[0]
+        d = (idx[-1] - idx[0]) / SR if len(idx) else 0
+        if d <= budget:
+            break
+        rate = int(np.ceil(((100 + rate) * d / budget * 1.03) - 100))  # speed up just enough
+    out = os.path.join(VOICE_DIR, line['id'] + '.wav')
+    af = ('silenceremove=start_periods=1:start_threshold=-50dB,areverse,'
+          'silenceremove=start_periods=1:start_threshold=-50dB,areverse,'
+          'highpass=f=70,acompressor=threshold=-22dB:ratio=2.5:attack=8:release=120,'
+          'loudnorm=I=-16:TP=-1.5:LRA=7,apad=pad_dur=0.05')
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', raw, '-af', af, '-ar', str(SR), '-ac', '2', out], check=True)
+    print(f"  voice {line['id']}: {a['voice']} rate {rate:+d}% pitch {a.get('pitch', 0):+d}%, "
+          f"{duration(out):.2f}s (slot {line['maxFrames'] / FPS:.2f}s)")
 
 
 def analyze(line):
@@ -342,7 +383,12 @@ def main():
         dialogue = json.load(f)
     os.makedirs(VOICE_DIR, exist_ok=True)
 
-    if '--analyze-only' not in args and '--no-voices' not in args:
+    if '--azure' in args:
+        print('Voices (Azure neural, kk-KZ):')
+        with tempfile.TemporaryDirectory() as tmp:
+            for line in dialogue['lines']:
+                azure_line(line, tmp)
+    elif '--analyze-only' not in args and '--no-voices' not in args:
         if not shutil.which('espeak-ng'):
             sys.exit('espeak-ng not found: install it (apt-get install espeak-ng) or use --analyze-only '
                      'with your own recordings in public/audio/voice/')
