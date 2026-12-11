@@ -1,11 +1,20 @@
 import React from 'react';
-import {interpolate, useCurrentFrame} from 'remotion';
+import {Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {Background, blobPath} from '../components/Background';
 import {BookCover} from '../components/BookCover';
 import {AnimatedText} from '../components/AnimatedText';
 import {Sparkle} from '../components/Props';
 import {C, FONT_BODY, FONT_DISPLAY} from '../theme';
 import {bob, clamp, easeOut, pop} from '../lib/anim';
+import {WORKBOOKS} from '../config';
+
+// Workbooks fan out like a hand of cards, pivoting at the bottom of the guide: [dx, rotation]
+const FAN: [number, number][] = [
+	[-95, -34],
+	[-55, -17],
+	[75, 24],
+];
+const WB = {w: 310, h: 440};
 
 const TAG = [
 	{word: 'ОҚЫ.', at: 44, bg: C.coral, ink: C.white},
@@ -37,6 +46,32 @@ export const Scene6: React.FC = () => {
 				<AnimatedText text="ТАЛДАУ" mode="rise" delay={16} stagger={1.2} size={92} color={C.coral} weight={900} shadow={`5px 6px 0 ${C.navy}`} style={{marginTop: 4}} />
 			</div>
 
+			{/* companion workbooks fan out from behind the guide */}
+			{WORKBOOKS.slice(0, 3).map((src, i) => {
+				const p = pop(f, 14 + i * 4, {damping: 14, stiffness: 110});
+				const [dx, rot] = FAN[i];
+				return (
+					<div
+						key={src}
+						style={{
+							position: 'absolute',
+							left: 540 - WB.w / 2 + dx * p,
+							top: 500 + 610 - WB.h - 40,
+							width: WB.w,
+							height: WB.h,
+							transform: `rotate(${rot * p + bob(f, 80, 0.8, i)}deg)`,
+							transformOrigin: '50% 115%',
+							opacity: Math.min(1, p * 1.5),
+							borderRadius: 8,
+							overflow: 'hidden',
+							boxShadow: '0 18px 40px rgba(13,23,51,0.3)',
+						}}
+					>
+						<Img src={staticFile(src)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+					</div>
+				);
+			})}
+
 			{/* cover */}
 			<div
 				style={{
@@ -57,7 +92,7 @@ export const Scene6: React.FC = () => {
 			</div>
 
 			{/* sparkles */}
-			{[{x: 250, y: 565, at: 18}, {x: 850, y: 645, at: 24}, {x: 230, y: 1055, at: 30}, {x: 860, y: 1045, at: 36}].map((s, i) => (
+			{[{x: 95, y: 600, at: 18}, {x: 985, y: 640, at: 24}, {x: 90, y: 1070, at: 30}, {x: 990, y: 1060, at: 36}].map((s, i) => (
 				<div key={i} style={{position: 'absolute', left: s.x, top: s.y, transform: `translate(-50%,-50%) scale(${pop(f, s.at) * (0.85 + 0.25 * Math.sin(f / 5 + i))}) rotate(${f * 3}deg)`}}>
 					<Sparkle size={64} color={i % 2 ? C.white : C.coral} />
 				</div>

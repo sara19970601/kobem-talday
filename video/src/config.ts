@@ -1,13 +1,14 @@
 /**
- * BOOK COVER
- * ----------
- * No real cover image was found in the project, so the final scene shows a clearly marked
- * PLACEHOLDER cover. To use the real cover:
- *   1. Put the image in public/images/ (e.g. public/images/cover.jpg, portrait, ~1400×2000 px).
- *   2. Set COVER_IMAGE below to its file name, e.g. 'images/cover.jpg'.
- *   3. Re-render. The placeholder label disappears automatically.
+ * BOOK COVERS
+ * -----------
+ * COVER_IMAGE is the real cover of the methodological guide, flattened from the author's mockup
+ * photo (see README, "Book covers"). Set it to null to fall back to the labelled placeholder.
+ * WORKBOOKS are the companion workbooks that fan out behind the guide in the final scene;
+ * use an empty array to hide them.
  */
-export const COVER_IMAGE: string | null = null;
+export const COVER_IMAGE: string | null = 'images/cover.jpg';
+
+export const WORKBOOKS: string[] = ['images/workbook-2-4.jpg', 'images/workbook-5-7.jpg', 'images/workbook-8-10.jpg'];
 
 /** Mix levels (0..1). Music is ducked automatically while someone speaks. */
 export const MIX = {

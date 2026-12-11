@@ -5,11 +5,9 @@ A Remotion + React + TypeScript project for a 30-second animated ad for the book
 
 **Rendered video:** `out/korkem-talday-promo.mp4`. It is 1080 × 1920 (9:16), 30 fps, 900 frames (30 s), H.264 + AAC 48 kHz stereo.
 
-> ⚠️ Two things in this render are **temporary** and must be replaced before publishing:
-> 1. **The voices** are a robotic *guide track* from the offline `espeak-ng` Kazakh voice. No
->    natural Kazakh TTS service was available or configured. See [Audio](#audio-voices-music-sfx).
-> 2. **The book cover** is a clearly labelled placeholder («МҰҚАБА ОРНЫ · PLACEHOLDER»). No cover
->    image was in the project. See [Book cover](#book-cover).
+> ⚠️ **The voices are temporary.** They are a robotic *guide track* from the offline `espeak-ng`
+> Kazakh voice, because no natural Kazakh TTS service was available or configured. Replace them
+> before publishing. See [Audio](#audio-voices-music-sfx).
 
 ## Install and render
 
@@ -48,7 +46,7 @@ video/
       Background.tsx                 morphing blobs + floating geometric shapes
       Subtitles.tsx                  Kazakh subtitles with speaker chip + current-word highlight
       Transition.tsx                 geometric stripe wipe between scenes
-      BookCover.tsx                  real cover image or labelled placeholder
+      BookCover.tsx                  real cover image (or labelled placeholder)
       Props.tsx                      question marks, heart, magnifier, thought bubble, fragments
     scenes/Scene1.tsx … Scene6.tsx
     data/dialogue.json               ALL spoken lines: text, speaker, start frame, slot length
@@ -57,7 +55,7 @@ video/
   scripts/make_audio.py              builds voices, music, SFX, lipsync.json
   public/audio/{voice,music,sfx}/    WAV assets
   public/fonts/                      Unbounded + Montserrat (SIL OFL 1.1), Kazakh Cyrillic covered
-  public/images/                     put the real cover here
+  public/images/                     covers: guide + three workbooks
 ```
 
 The spec's `/assets/audio` and `/assets/images` live in `public/` because Remotion serves static files from there (`staticFile()`).
@@ -71,7 +69,7 @@ The spec's `/assets/audio` and `/assets/images` live in `public/` because Remoti
 | 0:10–0:16 | 300–480 | 3 | Pages flip, light bursts out, and a literary world rises: a character silhouette, a magnifying glass revealing a heart, a thought bubble, word fragments, a heart, the moon, a road and birds. The camera pulls back and pushes in. The reader watches in wonder. Narrator: «Көркем шығарманы түсіну үшін оқиғадан тереңірек үңілу керек». |
 | 0:16–0:23 | 480–690 | 4 | Four concept cards, each with its own motion, icon and circle wipe: МІНЕЗ БЕН МОТИВ (drop) · ІШКІ ҚАЙШЫЛЫҚ (halves collide) · МӘТІНДІК ДӘЛЕЛ (typewriter + highlighter) · ДАМУ ДИНАМИКАСЫ (rise + growing chart). |
 | 0:23–0:27 | 690–810 | 5 | Book and pencil together. The pencil says «Енді сен де шығарманы зерттеушіше талдай аласың!» while the book waves. Celebration jump and confetti. |
-| 0:27–0:30 | 810–900 | 6 | Cover reveal (3D swing-in and shine), the title, subtitle and author, then the tagline «ОҚЫ. ОЙЛАН. ТАЛДА.». |
+| 0:27–0:30 | 810–900 | 6 | The guide's cover swings in (3D, with a shine) while the three workbooks (2–4, 5–7, 8–10) fan out behind it. Then the title, subtitle, author and the tagline «ОҚЫ. ОЙЛАН. ТАЛДА.». |
 
 ## Lip sync
 
@@ -109,11 +107,25 @@ render, sections with speech measure about −19 dB mean and music-only sections
 To change a line's wording or timing, edit `src/data/dialogue.json` (subtitles update
 automatically), then re-record, or run `npm run audio` for a new guide track.
 
-## Book cover
+## Book covers
 
-1. Put the real cover in `public/images/`, e.g. `public/images/cover.jpg` (portrait, about 1.42 : 1).
-2. In `src/config.ts`, set `export const COVER_IMAGE = 'images/cover.jpg';`.
-3. Run `npm run render`. The image is shown as is, with no placeholder marks.
+The final scene shows the real covers, taken from the author's mockup photos:
+
+| File | Source | Book |
+|---|---|---|
+| `public/images/cover.jpg` | Instagram 1×1 mockup (fan of four books, the purple cover on top) | «Көркем шығарманы талдау» — Әдістеме, мұғалімге арналған |
+| `public/images/workbook-2-4.jpg` | mockup "2–4" (closed book on the right) | Кішкентай оқырман дәптері |
+| `public/images/workbook-5-7.jpg` | mockup "5–7" | Әдеби зерттеуші дәптері |
+| `public/images/workbook-8-10.jpg` | mockup "8–10" | Сыни оқу дәптері |
+
+The mockups show the books at an angle, so each cover was flattened with a perspective
+correction on its four corners (OpenCV `getPerspectiveTransform`) and trimmed of wood and page edges.
+The content, title and colours of the covers were not changed. For a sharper result, export the
+covers as flat images from the original layout files, overwrite these four JPGs (portrait,
+about 1 : 1.42) and re-render.
+
+`src/config.ts`: `COVER_IMAGE` sets the guide cover (set it to `null` for the labelled placeholder),
+and `WORKBOOKS` sets the fan of workbooks behind it (use `[]` to hide the fan).
 
 ## Verification done on this render
 
