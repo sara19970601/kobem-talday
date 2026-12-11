@@ -67,7 +67,7 @@ export const BookCover: React.FC<{width: number; shine?: number}> = ({width, shi
 				<div style={{fontFamily: FONT_BODY, fontWeight: 600, fontSize: 19 * u, lineHeight: 1.35, marginTop: 20 * u, opacity: 0.9}}>
 					Мұғалімге арналған
 					<br />
-					әдістемелік нұсқаулық
+					әдістемелік құрал
 				</div>
 			</div>
 			<div style={{position: 'absolute', left: 36 * u, bottom: 92 * u, fontFamily: FONT_BODY, fontWeight: 700, fontSize: 20 * u, color: C.white}}>Бекжанова Сара</div>

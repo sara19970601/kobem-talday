@@ -115,7 +115,7 @@ export const Scene6: React.FC = () => {
 					transform: `translateY(${(1 - sub) * 30}px)`,
 				}}
 			>
-				Мұғалімге арналған әдістемелік нұсқаулық
+				Мұғалімге арналған әдістемелік құрал
 			</div>
 			<div
 				style={{
