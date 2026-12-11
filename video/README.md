@@ -3,7 +3,9 @@
 A Remotion + React + TypeScript project for a 30-second animated ad for the book
 «Көркем шығарманы талдау. Мұғалімге арналған әдістемелік құрал» (Құрастырған: Бекжанова Сара).
 
-**Rendered video:** `out/korkem-talday-promo.mp4`. It is 1080 × 1920 (9:16), 30 fps, 900 frames (30 s), H.264 + AAC 48 kHz stereo.
+**Rendered video:** `out/korkem-talday-promo.mp4`. It is 1080 × 1920 (9:16), 30 fps, 900 frames (30 s), H.264 High yuv420p with faststart, AAC-LC 192 kbps 48 kHz stereo, loudness −14 LUFS (the Instagram/Reels target).
+
+`npm run render` renders `out/render.mp4` with Remotion, then `scripts/finalize.sh` converts it to the most compatible format (standard yuv420p video, so phones and Instagram accept it) and normalises the sound to −14 LUFS / −1 dBTP in two passes.
 
 > ⚠️ **The voices are temporary.** They are a robotic *guide track* from the offline `espeak-ng`
 > Kazakh voice, because no natural Kazakh TTS service was available or configured. Replace them
@@ -15,7 +17,7 @@ A Remotion + React + TypeScript project for a 30-second animated ad for the book
 cd video
 npm install
 npm run studio          # preview and scrub in the browser (Remotion Studio)
-npm run render          # → out/korkem-talday-promo.mp4 (H.264, CRF 18)
+npm run render          # → out/korkem-talday-promo.mp4 (renders, then scripts/finalize.sh)
 npm run still -- --frame=880   # one frame as PNG
 npm run typecheck
 ```
