@@ -8,10 +8,10 @@ export const DURATION = 900; // 30 s
 
 /** Scene boundaries on the global timeline (frames). */
 export const SCENES = {
-	s1: {from: 0, dur: 150},
-	s2: {from: 150, dur: 150},
-	s3: {from: 300, dur: 180},
-	s4: {from: 480, dur: 210},
+	s1: {from: 0, dur: 200},
+	s2: {from: 200, dur: 150},
+	s3: {from: 350, dur: 160},
+	s4: {from: 510, dur: 180},
 	s5: {from: 690, dur: 120},
 	s6: {from: 810, dur: 90},
 } as const;

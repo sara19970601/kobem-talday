@@ -1,5 +1,5 @@
 {
-  "_comment": "Single source of truth for all spoken lines. Edit text/timing here, then run `npm run audio` to regenerate voices, lip-sync data and subtitles. Frames are at 30 fps on the global 900-frame timeline.",
+  "_comment": "Single source of truth for all spoken lines. Edit text/timing here, then run `npm run audio` to regenerate voices, lip-sync data and subtitles. Frames are at 30 fps on the global 900-frame timeline. Voices: the author's own recording (see README, 'Audio').",
   "fps": 30,
   "lines": [
     {
@@ -8,8 +8,8 @@
       "speaker": "pencil",
       "speakerLabel": "Қарындаш",
       "text": "Шығарманы оқып шықтың ба? Ендеше, түсіндің бе?",
-      "start": 60,
-      "maxFrames": 86,
+      "start": 54,
+      "maxFrames": 146,
       "tts": {
         "voice": "kk+f4",
         "pitch": 82,
@@ -27,8 +27,8 @@
       "speaker": "book",
       "speakerLabel": "Кітап",
       "text": "Кейіпкер неге бұлай әрекет етті? Оның ішкі қайшылығы неде?",
-      "start": 170,
-      "maxFrames": 124,
+      "start": 220,
+      "maxFrames": 128,
       "tts": {
         "voice": "kk+m3",
         "pitch": 40,
@@ -46,8 +46,8 @@
       "speaker": "narrator",
       "speakerLabel": "Диктор",
       "text": "Көркем шығарманы түсіну үшін оқиғадан тереңірек үңілу керек.",
-      "start": 322,
-      "maxFrames": 150,
+      "start": 372,
+      "maxFrames": 134,
       "tts": {
         "voice": "kk+f2",
         "pitch": 50,

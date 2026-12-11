@@ -9,8 +9,8 @@ import {blink, bob, clamp, ease, easeOut, lerp, pop, squash} from '../lib/anim';
 import {mouthAt} from '../lib/lipsync';
 
 const FROM = SCENES.s1.from;
-const PENCIL_JUMP = 50; // takes off (off-screen right)
-const PENCIL_LAND = 66;
+const PENCIL_JUMP = 38; // takes off (off-screen right)
+const PENCIL_LAND = 54;
 
 /** The desk: wall decor, desk top, the sleeping book that wakes up, the pencil jumping in. */
 export const Scene1: React.FC = () => {
@@ -42,8 +42,8 @@ export const Scene1: React.FC = () => {
 	const talkBounce = pm.talking ? Math.abs(Math.sin(f / 4.5)) * -10 : 0;
 	const spin = f < PENCIL_LAND ? (1 - jt) * -40 : 0;
 	// gestures: wave at the book, then open both arms to the viewer
-	const armL = f < 95 ? 40 + bob(f, 14, 30) : 115 + bob(f, 10, 18);
-	const armR = f < 95 ? 150 + bob(f, 8, 22) : 120 + bob(f, 10, 18, 1);
+	const armL = f < 120 ? 40 + bob(f, 14, 30) : 115 + bob(f, 10, 18);
+	const armR = f < 120 ? 150 + bob(f, 8, 22) : 120 + bob(f, 10, 18, 1);
 
 	// heading
 	const zzz = interpolate(f, [12, 36], [0, 1], clamp) * (awake ? interpolate(f, [36, 40], [1, 0], clamp) : 1);
@@ -176,7 +176,7 @@ export const Scene1: React.FC = () => {
 						sy={ps.sy}
 						lean={pm.talking ? bob(f, 24, 5) - 4 : -4}
 						eyesOpen={blink(f, 5)}
-						lookX={f < 95 ? -0.8 : 0}
+						lookX={f < 120 ? -0.8 : 0}
 						lookY={-0.05}
 						brows={pm.talking ? 0.4 + bob(f, 20, 0.4) : 0.2}
 						browTilt={8}

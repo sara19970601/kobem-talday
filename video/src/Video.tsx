@@ -6,7 +6,7 @@ import {LINES, lineDuration} from './lib/lipsync';
 import {clamp} from './lib/anim';
 import {Subtitles} from './components/Subtitles';
 import {StripeWipe} from './components/Transition';
-import {Scene1} from './scenes/Scene1';
+import {Scene1, S1_LAND} from './scenes/Scene1';
 import {Scene2, S2_HOP_LANDINGS} from './scenes/Scene2';
 import {Scene3} from './scenes/Scene3';
 import {Scene4, S4_POPS} from './scenes/Scene4';
@@ -20,7 +20,7 @@ const SFX: [number, Sfx, number][] = [
 	// scene 1 — desk
 	[12, 'page', 0.9],
 	[38, 'pop', 0.7],
-	[66, 'bounce', 1],
+	[S1_LAND, 'bounce', 1],
 	[74, 'pop', 0.6],
 	[92, 'pop', 0.45],
 	// scene 2 — question marks + hopping

@@ -6,8 +6,8 @@ import {Background} from '../components/Background';
 import {C, FONT_DISPLAY} from '../theme';
 import {blink, bob, clamp, ease, easeOut, pop} from '../lib/anim';
 
-const LEN = 52;
-const STARTS = [0, 52, 104, 156];
+const LEN = 45;
+const STARTS = [0, 45, 90, 135];
 const TEXT_AT = 10;
 export const S4_POPS = STARTS.flatMap((s) => [s + 4, s + TEXT_AT + 2]);
 

@@ -1,6 +1,6 @@
 import React from 'react';
 import {interpolate, useCurrentFrame} from 'remotion';
-import {C, FONT_BODY, FONT_DISPLAY} from '../theme';
+import {C, FONT_BODY, FONT_DISPLAY, SCENES} from '../theme';
 import {clamp, pop} from '../lib/anim';
 import {LINES, lineDuration, wordsFor} from '../lib/lipsync';
 
@@ -17,12 +17,19 @@ const SPEAKER_COLOR: Record<string, string> = {
  */
 export const Subtitles: React.FC = () => {
 	const frame = useCurrentFrame();
-	const line = LINES.find((l) => frame >= l.start - 3 && frame < l.start + lineDuration(l) + 14);
+	// A subtitle stays up to 14 frames after its line, but never past the end of its scene.
+	const lastFrame = (l: (typeof LINES)[number]) => {
+		const scene = Object.values(SCENES).find((sc) => l.start >= sc.from && l.start < sc.from + sc.dur);
+		const sceneEnd = scene ? scene.from + scene.dur - 2 : Infinity;
+		return Math.min(l.start + lineDuration(l) + 14, sceneEnd);
+	};
+	const line = LINES.find((l) => frame >= l.start - 3 && frame < lastFrame(l));
 	if (!line) return null;
 	const local = frame - line.start;
 	const end = lineDuration(line);
 	const inP = pop(frame, line.start - 3, {damping: 14, stiffness: 160});
-	const out = interpolate(local, [end + 6, end + 14], [0, 1], clamp);
+	const lim = lastFrame(line) - line.start;
+	const out = interpolate(local, [Math.min(end + 6, lim - 6), lim], [0, 1], clamp);
 	const words = wordsFor(line);
 	const color = SPEAKER_COLOR[line.speaker];
 	return (
